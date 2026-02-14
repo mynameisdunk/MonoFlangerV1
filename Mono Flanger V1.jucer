@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<JUCERPROJECT id="dGxs68" name="Mono Flanger V1" projectType="audioplug" useAppConfig="0"
+              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1" pluginFormats="buildAU,buildAUv3,buildStandalone,buildVST3"
+              companyName="DunkBuilt" pluginManufacturerCode="Dunk" pluginCode="Flgr"
+              cppLanguageStandard="20" defines="&#10;">
+  <MAINGROUP id="r4pnpb" name="Mono Flanger V1">
+    <GROUP id="{F0721AC0-1684-3F9B-D5F8-31D12A760EF4}" name="Assets">
+      <FILE id="cewE7o" name="Bypass.png" compile="0" resource="1" file="../../../Documents/Reference Images/Resources/Bypass.png"/>
+      <FILE id="CjbK0f" name="crackled paint.jpg" compile="0" resource="1"
+            file="../../../Documents/Reference Images/Paint Textures/crackled paint.jpg"/>
+      <FILE id="NRZwnv" name="damaged-grunge-texture-background.jpg" compile="0"
+            resource="1" file="../../../Documents/Reference Images/Paint Textures/damaged-grunge-texture-background.jpg"/>
+      <FILE id="Y0v5HU" name="EricaOne-Regular.ttf" compile="0" resource="1"
+            file="../../../Documents/FONTS/Erica_One/EricaOne-Regular.ttf"/>
+      <FILE id="y903p0" name="GoogleSansCode-Bold.ttf" compile="0" resource="1"
+            file="../../../Documents/FONTS/Google_Sans_Code/static/GoogleSansCode-Bold.ttf"/>
+      <FILE id="oArsem" name="white-wall-texture.jpg" compile="0" resource="1"
+            file="../../../Documents/Reference Images/Paint Textures/white-wall-texture.jpg"/>
+    </GROUP>
+    <GROUP id="{9E3AB9F0-ADC8-967B-D961-845492D52226}" name="Source">
+      <FILE id="Ifuy6f" name="RotaryKnob.cpp" compile="1" resource="0" file="../../../Documents/GitHub/TheDelayBuildProject/Source/RotaryKnob.cpp"/>
+      <FILE id="CzlRAX" name="RotaryKnob.h" compile="0" resource="0" file="../../../Documents/GitHub/TheDelayBuildProject/Source/RotaryKnob.h"/>
+      <FILE id="qNAdhT" name="LookAndFeel.cpp" compile="1" resource="0" file="Source/LookAndFeel.cpp"/>
+      <FILE id="mSChDJ" name="LookAndFeel.h" compile="0" resource="0" file="Source/LookAndFeel.h"/>
+      <FILE id="XnlK4F" name="Compander.cpp" compile="1" resource="0" file="Source/Compander.cpp"/>
+      <FILE id="g6NyMW" name="Compander.h" compile="0" resource="0" file="Source/Compander.h"/>
+      <FILE id="PZCGYo" name="LFO.cpp" compile="1" resource="0" file="Source/LFO.cpp"/>
+      <FILE id="WFLbQR" name="LFO.h" compile="0" resource="0" file="Source/LFO.h"/>
+      <FILE id="Ae3Gx0" name="BBD.cpp" compile="1" resource="0" file="Source/BBD.cpp"/>
+      <FILE id="V7SAlB" name="BBD.h" compile="0" resource="0" file="Source/BBD.h"/>
+      <FILE id="asGjqC" name="DelayLine.cpp" compile="1" resource="0" file="../../../Documents/GitHub/TheDelayBuildProject/Source/DelayLine.cpp"/>
+      <FILE id="aUTgqa" name="DelayLine.h" compile="0" resource="0" file="../../../Documents/GitHub/TheDelayBuildProject/Source/DelayLine.h"/>
+      <FILE id="l1bb6X" name="Parameters.cpp" compile="1" resource="0" file="Source/Parameters.cpp"/>
+      <FILE id="r3aQiO" name="Parameters.h" compile="0" resource="0" file="Source/Parameters.h"/>
+      <FILE id="dKW1n0" name="PluginProcessor.cpp" compile="1" resource="0"
+            file="Source/PluginProcessor.cpp"/>
+      <FILE id="xDBoLJ" name="PluginProcessor.h" compile="0" resource="0"
+            file="Source/PluginProcessor.h"/>
+      <FILE id="QnHwCm" name="PluginEditor.cpp" compile="1" resource="0"
+            file="Source/PluginEditor.cpp"/>
+      <FILE id="TIlgeo" name="PluginEditor.h" compile="0" resource="0" file="Source/PluginEditor.h"/>
+    </GROUP>
+  </MAINGROUP>
+  <MODULES>
+    <MODULE id="juce_audio_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_devices" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_formats" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_plugin_client" showAllCode="1" useLocalCopy="0"
+            useGlobalPath="1"/>
+    <MODULE id="juce_audio_processors" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_processors_headless" showAllCode="1" useLocalCopy="0"
+            useGlobalPath="1"/>
+    <MODULE id="juce_audio_utils" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_core" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_data_structures" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_dsp" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_events" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_graphics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_gui_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_gui_extra" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+  </MODULES>
+  <JUCEOPTIONS JUCE_STRICT_REFCOUNTEDPOINTER="1" JUCE_VST3_CAN_REPLACE_VST2="0"/>
+  <EXPORTFORMATS>
+    <XCODE_MAC targetFolder="Builds/MacOSX">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="1" name="Debug" targetName="Mono Flanger V1" enablePluginBinaryCopyStep="1"
+                       recommendedWarnings="LLVM"/>
+        <CONFIGURATION isDebug="0" name="Release" targetName="Mono Flanger V1"/>
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="juce_audio_basics" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_devices" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_formats" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_plugin_client" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors_headless" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_utils" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_core" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_data_structures" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_events" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_graphics" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_gui_basics" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_gui_extra" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_dsp" path="../../../JUCE/modules"/>
+      </MODULEPATHS>
+    </XCODE_MAC>
+  </EXPORTFORMATS>
+</JUCERPROJECT>
