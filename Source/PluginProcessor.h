@@ -74,9 +74,6 @@ public:
     
 
 private:
-    
-    
-    
 // INSTANCES
     Parameters params;
     BBD bucketB;
@@ -87,6 +84,8 @@ private:
     Expander mExpander;
     
     juce::dsp::DelayLine<float, juce::dsp::DelayLineInterpolationTypes::Linear> delayLine;
+    
+    juce::dsp::DryWetMixer<float> mDryWetMixer;
     
 // FILTERS
     juce::dsp::StateVariableTPTFilter<float> inputHighPassOne;

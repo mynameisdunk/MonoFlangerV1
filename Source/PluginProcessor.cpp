@@ -118,6 +118,9 @@ void MonoFlangerV1AudioProcessor::prepareToPlay (double sampleRate, int samplesP
     triLFO.prepare(sampleRate);
     sinLFO.reset();
     
+    mDryWetMixer.prepare(spec);
+    mDryWetMixer.setWetLatency(0.0f);
+    
 // COMPANDER
     mEnvelopeFollower.prepare(sampleRate);
     mEnvelopeFollower.reset();
@@ -174,6 +177,7 @@ bool MonoFlangerV1AudioProcessor::isBusesLayoutSupported (const BusesLayout& lay
 
 void MonoFlangerV1AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, [[maybe_unused]] juce::MidiBuffer& midiMessages)
 {
+    juce::dsp::AudioBlock<float> block(buffer);
     juce::ScopedNoDenormals noDenormals;
     auto totalNumInputChannels = getTotalNumInputChannels();
     auto totalNumOutputChannels = getTotalNumOutputChannels();
@@ -195,6 +199,8 @@ void MonoFlangerV1AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer
     params.update();
     params.smoothen();
     
+    mDryWetMixer.setWetMixProportion(params.bypassed? 0.0f: 1.0f);
+    mDryWetMixer.pushDrySamples(block);
     
     inputAlias.setCutoffFrequency(aliasFreq);
     
@@ -203,13 +209,6 @@ void MonoFlangerV1AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer
     
     for (int samp = 0; samp < buffer.getNumSamples(); ++samp )
         {
-            /*   ============  Sine LFO - Don't delete will adapt for use later ====
-            lfoValue = sinLFO.process(); // LFO position -1 to 1
-            float delayOffset = (lfoValue * params.depth);
-            float delayModded = (baseDelay + delayOffset);
-            juce::jlimit((baseDelay - params.maxDepth), (baseDelay + params.maxDepth), delayModded);
-            float delayInSamples = delayModded / 1000.0f * sampleRate;
-            delayLine.setDelay(delayInSamples); */
             
             lfoValue = triLFO.process(); // LFO position -1 to 1
             float delayOffset = (lfoValue * params.depth);
@@ -226,12 +225,8 @@ void MonoFlangerV1AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer
             float dryL = channelDataL[samp];
             float dryR = channelDataR[samp];
             
-            float bypassedL = dryL;
-            float bypassedR = dryR;
-            
             dryL = inputAlias.processSample(0, dryL);
             dryR = inputAlias.processSample(1, dryR);
-            
             
             float compDryL = mCompressor.process(dryL);
             float compDryR = mCompressor.process(dryR);
@@ -262,20 +257,12 @@ void MonoFlangerV1AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer
             
             float mixL = dryL + (wetL * params.mix);
             float mixR = dryR + (wetR * params.mix);
-            
-            if (params.bypassed)
-            {
-                mixL = bypassedL;
-                mixR = bypassedR;
-            }
-//            DBG ("Bypass = " << (params.bypassed ? "true" : "false"));
+        
             channelDataL[samp] =  mixL * params.gain;
             channelDataR[samp] =  mixR * params.gain;
             
-            
-            
-            
         }
+    mDryWetMixer.mixWetSamples(block);
 }
 
 //==============================================================================
