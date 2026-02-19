@@ -15,6 +15,7 @@
             file="../../../Documents/FONTS/Erica_One/EricaOne-Regular.ttf"/>
       <FILE id="y903p0" name="GoogleSansCode-Bold.ttf" compile="0" resource="1"
             file="../../../Documents/FONTS/Google_Sans_Code/static/GoogleSansCode-Bold.ttf"/>
+      <FILE id="BcBZPp" name="Logo V1.png" compile="0" resource="1" file="../../../Documents/Code/Resources/Logo V1.png"/>
       <FILE id="oArsem" name="white-wall-texture.jpg" compile="0" resource="1"
             file="../../../Documents/Reference Images/Paint Textures/white-wall-texture.jpg"/>
     </GROUP>

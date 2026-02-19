@@ -138,8 +138,8 @@ public:
 
         bool isOn = button.getToggleState();
 
-        float pressOffsetX = isOn ? 1.0f : 0.0f;
-        float pressOffsetY = isOn ? 1.0f : 0.0f;
+        float pressOffsetX = isOn ? 0.0f : 1.0f;
+        float pressOffsetY = isOn ? 0.0f : 1.0f;
         g.addTransform(juce::AffineTransform::translation(pressOffsetX, pressOffsetY));
 
         g.setColour (juce::Colours::black);

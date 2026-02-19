@@ -226,8 +226,12 @@ void MonoFlangerV1AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer
             float dryL = channelDataL[samp];
             float dryR = channelDataR[samp];
             
+            float bypassedL = dryL;
+            float bypassedR = dryR;
+            
             dryL = inputAlias.processSample(0, dryL);
             dryR = inputAlias.processSample(1, dryR);
+            
             
             float compDryL = mCompressor.process(dryL);
             float compDryR = mCompressor.process(dryR);
@@ -259,10 +263,10 @@ void MonoFlangerV1AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer
             float mixL = dryL + (wetL * params.mix);
             float mixR = dryR + (wetR * params.mix);
             
-            if (!params.bypassed)
+            if (params.bypassed)
             {
-                mixL = dryL;
-                mixR = dryR;
+                mixL = bypassedL;
+                mixR = bypassedR;
             }
 //            DBG ("Bypass = " << (params.bypassed ? "true" : "false"));
             channelDataL[samp] =  mixL * params.gain;

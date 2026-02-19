@@ -113,7 +113,7 @@ void MonoFlangerV1AudioProcessorEditor::paint (juce::Graphics& g)
     bool isOn = bypassButton.getToggleState();
     auto ledArea = juce::Rectangle<float>(getWidth()/2.0f - 6.0f, 20.0f, 12.0f, 12.0f);
     
-    g.setColour(isOn ? juce::Colours::red : juce::Colours::darkred);
+    g.setColour(isOn ? juce::Colours::darkred : juce::Colours::red);
     g.fillEllipse(ledArea);
     auto highlight = ledOuter.reduced(3);
     g.setColour(juce::Colours::white.withAlpha(0.1f));
@@ -136,6 +136,23 @@ void MonoFlangerV1AudioProcessorEditor::paint (juce::Graphics& g)
     g.fillRoundedRectangle(84.0f, 394.0f, 128.0f, 68.0f, 2.0f);
     g.setColour(juce::Colours::darkgrey);
     g.fillRoundedRectangle(87.0f, 397.0f, 122.0f, 62.0f, 2.0f);
+    
+// Logo Box
+        
+    auto logoBox = juce::Rectangle<float>(68.0f, bypassOuter.getBottom() + 22.0f, 160.0f, 40.0f);
+    juce::Path logoBoxPath;
+    logoBoxPath.addRoundedRectangle(logoBox, corner);
+    juce::DropShadow logoBoxShadow(juce::Colours::oldlace, 16, juce::Point<int>(0, 0));
+    logoBoxShadow.drawForPath(g, logoBoxPath);
+    g.setColour(juce::Colours::oldlace.withAlpha(0.05f));
+    g.fillRoundedRectangle(logoBox, 8.0f);
+        
+// Logo
+    g.setColour(juce::Colours::oldlace.withAlpha(0.95f));
+    auto logo = juce::ImageCache::getFromMemory(BinaryData::Logo_V1_png, BinaryData::Logo_V1_pngSize);
+    int logoWidth = logo.getWidth();
+    int logoHeight = logo.getHeight();
+    g.drawImage(logo, 50, 406, (logoWidth / 5.0f), (logoHeight / 5.0f), 0, 0, logo.getWidth(), logo.getHeight());
 
     
 }
